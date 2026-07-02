@@ -6,7 +6,7 @@ enum StatusDisplay: Equatable {
     case status(String)
 }
 
-// 把菜单栏内容画成一张模板图:左边 T logo(仿网站 favicon 的圆角方框+T),
+// 把菜单栏内容画成一张模板图:左边 C logo(仿网站 favicon 的圆角方框+C),
 // 右边上下两行(上:今日预估金额,下:今日 token)。模板图由系统按菜单栏
 // 深浅色自动着色,字体用系统字体(San Francisco)等宽数字,和菜单栏原生协调。
 enum StatusBarRenderer {
@@ -49,7 +49,7 @@ enum StatusBarRenderer {
         box.lineWidth = 1.4
         NSColor.black.setStroke()
         box.stroke()
-        let mark = NSAttributedString(string: "T", attributes: [
+        let mark = NSAttributedString(string: "C", attributes: [
             .font: NSFont.systemFont(ofSize: 9, weight: .bold),
             .foregroundColor: NSColor.black,
         ])
