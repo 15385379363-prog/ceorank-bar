@@ -35,6 +35,7 @@ CEORANK_SERVER=http://127.0.0.1:18080 swift run CEORankBar --self-test
 - 断网/服务不可达验证：指向未监听的 `127.0.0.1:18081` 返回 `network error`。
 - `/api/me/today` 404 验证：本地 mock 服务 `/api/me` 返回成功、`/api/me/today` 返回 404，app 自检输出 `today unavailable=404`。
 - 菜单栏进程实际启动过，`pgrep -fl CEORankBar` 能看到 `.build/debug/CEORankBar`。
+- 视觉检查：菜单栏标题显示 `180 万`；弹窗截图确认三块内容可见：今日消耗、我的排名、快捷跳转。
 
 ## 未验证
 

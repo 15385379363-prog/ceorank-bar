@@ -11,7 +11,7 @@ struct DashboardView: View {
             footer
         }
         .padding(16)
-        .frame(width: 380, height: 430, alignment: .topLeading)
+        .frame(width: 380, height: 500, alignment: .topLeading)
         .background(.regularMaterial)
     }
 
@@ -151,9 +151,9 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 10) {
             sectionTitle(language.t("links.title"))
             HStack {
-                LinkButton(title: language.t("links.home"), systemImage: "house", action: { model.open(.home) })
-                LinkButton(title: language.t("links.board"), systemImage: "trophy", action: { model.open(.board) })
-                LinkButton(title: language.t("links.profile"), systemImage: "person.crop.circle", action: { model.open(.profile) })
+                LinkTile(title: language.t("links.home"), systemImage: "house", action: { model.open(.home) })
+                LinkTile(title: language.t("links.board"), systemImage: "trophy", action: { model.open(.board) })
+                LinkTile(title: language.t("links.profile"), systemImage: "person.crop.circle", action: { model.open(.profile) })
             }
         }
         .padding(12)
@@ -206,16 +206,22 @@ private struct RankRow: View {
     }
 }
 
-private struct LinkButton: View {
+private struct LinkTile: View {
     let title: String
     let systemImage: String
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .frame(maxWidth: .infinity)
+        HStack(spacing: 5) {
+            Image(systemName: systemImage)
+            Text(title)
+                .lineLimit(1)
         }
-        .buttonStyle(.bordered)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(.primary)
+        .frame(width: 100, height: 34)
+        .background(.gray.opacity(0.16), in: RoundedRectangle(cornerRadius: 8))
+        .contentShape(RoundedRectangle(cornerRadius: 8))
+        .onTapGesture(perform: action)
     }
 }

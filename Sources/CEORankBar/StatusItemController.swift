@@ -12,7 +12,7 @@ final class StatusItemController {
         self.model = model
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         self.panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 380, height: 430),
+            contentRect: NSRect(x: 0, y: 0, width: 380, height: 500),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false)
