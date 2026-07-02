@@ -27,18 +27,29 @@ final class StatusItemController {
         panel.contentViewController = NSHostingController(rootView: DashboardView(model: model))
 
         if let button = statusItem.button {
-            button.title = model.menuTitle
+            button.imagePosition = .imageOnly
             button.target = self
             button.action = #selector(togglePanel(_:))
             button.toolTip = "CEO Rank"
         }
+        updateButton()
 
         titleTask = Task { [weak self] in
             while !Task.isCancelled {
-                self?.statusItem.button?.title = self?.model.menuTitle ?? "CEO Rank"
+                self?.updateButton()
                 try? await Task.sleep(for: .seconds(1))
             }
         }
+    }
+
+    // 内容没变就不重画,避免每秒白白渲染一张图。
+    private var lastDisplay: StatusDisplay?
+
+    private func updateButton() {
+        let display = model.statusDisplay
+        guard display != lastDisplay else { return }
+        lastDisplay = display
+        statusItem.button?.image = StatusBarRenderer.image(for: display)
     }
 
     deinit {

@@ -1,6 +1,39 @@
+import AppKit
 import Foundation
 
 enum CLI {
+    // 把菜单栏图像的几种状态渲染成 PNG(2x,垫白底),供离线检查视觉效果。
+    static func renderStatusSamples(to dir: String) {
+        let samples: [(String, StatusDisplay)] = [
+            ("data-zh", .data(money: "¥305", tokens: "6,289 万")),
+            ("data-zh-big", .data(money: "¥1.2万", tokens: "3.5 亿")),
+            ("data-en", .data(money: "¥305", tokens: "62.9M")),
+            ("status-login", .status("等待登录")),
+        ]
+        try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        for (name, display) in samples {
+            let image = StatusBarRenderer.image(for: display)
+            let scale: CGFloat = 2
+            guard let rep = NSBitmapImageRep(
+                bitmapDataPlanes: nil,
+                pixelsWide: Int(image.size.width * scale), pixelsHigh: Int(image.size.height * scale),
+                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
+            ) else { continue }
+            rep.size = image.size
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+            NSColor.white.setFill()
+            NSRect(origin: .zero, size: image.size).fill()
+            image.draw(in: NSRect(origin: .zero, size: image.size))
+            NSGraphicsContext.restoreGraphicsState()
+            if let data = rep.representation(using: .png, properties: [:]) {
+                try? data.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name).png"))
+            }
+        }
+        print("rendered \(samples.count) samples to \(dir)")
+    }
+
     static func selfTest() {
         let config = ConfigStore().load()
         let server = ServerResolver.resolve(config: config)

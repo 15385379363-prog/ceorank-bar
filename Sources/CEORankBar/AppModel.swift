@@ -17,12 +17,12 @@ import Observation
         ServerResolver.resolve(config: config)
     }
 
-    var menuTitle: String {
+    var statusDisplay: StatusDisplay {
         switch state {
-        case .ready(let data): data.menuTitle
-        case .loading: AppLanguage.current.t("status.loading")
-        case .loginNeeded, .waitingForApproval: AppLanguage.current.t("status.login")
-        case .error: AppLanguage.current.t("status.error")
+        case .ready(let data): data.statusDisplay
+        case .loading: .status(AppLanguage.current.t("status.loading"))
+        case .loginNeeded, .waitingForApproval: .status(AppLanguage.current.t("status.login"))
+        case .error: .status(AppLanguage.current.t("status.error"))
         }
     }
 

@@ -48,3 +48,11 @@ CEORANK_SERVER=http://127.0.0.1:18080 swift run CEORankBar --self-test
 
 - SwiftPM 直接运行的是调试可执行文件，不是正式 `.app` 包；内部版可先用，分发前需要再做 app bundle。
 - 菜单栏标题目前直接显示服务端 token 文本，长文本由系统菜单栏自然裁切；如果以后要更精致再单独做压缩显示。
+
+## 2026-07-02 晚 追加:菜单栏显示改版(主控完成)
+
+- 菜单栏从纯文本改为模板图:T logo(仿网站 favicon)+ 右侧双行(上:今日预估金额,下:今日 token),系统字体等宽数字 9pt,单色模板图自动适配菜单栏深浅色。见 StatusBarRenderer.swift。
+- 取数改为 /me 优先(和网站「我的看板」一致),/me/today 只作兜底——修掉审查遗留项 b。
+- 英文系统下菜单栏 token 用 K/M/B、金额分段换算,规则照抄网站 src/lib/shared.js——修掉审查遗留项 a 的菜单栏部分(弹窗内英文单位待改)。
+- 新调试命令:`swift run CEORankBar --render-status <目录>` 把四种菜单栏状态渲染成 2x PNG 离线检查。
+- 验证:swift build 通过;四种状态 PNG 目检通过;新版已实际启动。

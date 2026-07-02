@@ -72,8 +72,23 @@ struct DashboardData: Equatable {
     var todayUnavailable: Bool
     var loadedAt: Date
 
-    var menuTitle: String {
-        today?.total.tokenText ?? me.today?.text ?? me.today?.tokenText ?? "CEO Rank"
+    // 菜单栏取数以 /me 为准(和网站「我的看板」一致),/me/today 只作兜底:
+    // 老版 CLI 上报缺模型明细时,/me/today 的合计会偏小。
+    var statusDisplay: StatusDisplay {
+        let lang = AppLanguage.current
+        let rawTokens = me.today?.tokens ?? today?.total.tokens
+        let zhTokens = me.today?.text ?? me.today?.tokenText ?? today?.total.tokenText
+        let rawYuan = me.today?.rmbYuan ?? today?.total.rmbYuan
+        let zhYuan = me.today?.rmb ?? today?.total.rmb
+        let tokens = lang == .en
+            ? (rawTokens.map(NumText.tokenEn) ?? zhTokens)
+            : (zhTokens ?? rawTokens.map(NumText.tokenEn))
+        let money = lang == .en
+            ? (rawYuan.map(NumText.yuanEn) ?? zhYuan)
+            : (zhYuan ?? rawYuan.map(NumText.yuanEn))
+        if let money, let tokens { return .data(money: money, tokens: tokens) }
+        if let tokens { return .status(tokens) }
+        return .status("CEO Rank")
     }
 }
 

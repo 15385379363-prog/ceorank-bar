@@ -20,6 +20,11 @@ struct CEORankBarApp: App {
             CLI.deviceLoginTest()
             Foundation.exit(0)
         }
+        if let index = CommandLine.arguments.firstIndex(of: "--render-status"),
+           CommandLine.arguments.indices.contains(index + 1) {
+            CLI.renderStatusSamples(to: CommandLine.arguments[index + 1])
+            Foundation.exit(0)
+        }
     }
 }
 
