@@ -31,6 +31,7 @@ CEORANK_SERVER=http://127.0.0.1:18080 swift run CEORankBar --self-test
 - `/api/me` 返回今日 `180 万`，新 `/api/me/today` 返回总量 `180 万`，模型拆分 `124 万 + 56 万`，与我的主页今日总量一致。
 - `swift run CEORankBar --self-test` 返回 `me id=44 today=180 万`、`today models=2 total=180 万`。
 - 设备码链路用本地服务验证：start -> approve -> poll -> 写回 `~/.tokenboard.json`，写回权限为 `0600`。
+- 真实 app 无配置启动验证：菜单栏显示“等待登录”，弹窗显示设备码；用本地网页批准接口批准后，app 自动写回配置并刷新成 `180 万` 数据态。
 - 401 验证：错误 key 返回 `unauthorized`。
 - 断网/服务不可达验证：指向未监听的 `127.0.0.1:18081` 返回 `network error`。
 - `/api/me/today` 404 验证：本地 mock 服务 `/api/me` 返回成功、`/api/me/today` 返回 404，app 自检输出 `today unavailable=404`。
